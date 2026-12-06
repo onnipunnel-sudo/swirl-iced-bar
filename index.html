@@ -19,8 +19,8 @@ h1{font-family:Fraunces,serif;font-size:clamp(44px,5.4vw,76px);line-height:1.02;
 .tag{border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;font-size:11px;letter-spacing:2px}
 .price{font-size:15px;letter-spacing:2px}.price b{font-family:Fraunces,serif;font-size:38px;color:var(--accent)}
 .stage{position:relative;z-index:2;width:min(34vw,400px);display:flex;justify-content:center}
-.cupwrap{position:relative;width:min(320px,80vw);height:540px}
-.cupimg{width:100%;height:100%;object-fit:cover;border-radius:36px;-webkit-mask-image:radial-gradient(115% 100% at 50% 45%,#000 62%,transparent 98%);mask-image:radial-gradient(115% 100% at 50% 45%,#000 62%,transparent 98%)}
+.cupwrap{position:relative;width:min(340px,82vw);height:min(560px,72vh);display:flex;align-items:flex-end;justify-content:center}
+.cupimg{height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 46px 34px rgba(0,0,0,.5))}
 .straw{position:absolute;left:52%;top:0;width:20px;height:190px;background:linear-gradient(90deg,#0d2b12,#2e6b34,#0d2b12);border-radius:10px;transform:rotate(7deg);z-index:1}
 .cream{position:absolute;top:78px;left:50%;transform:translateX(-50%);width:250px;height:120px;z-index:3}
 .cream i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e9e4d2 70%)}
@@ -55,7 +55,7 @@ section{padding:90px 40px;max-width:1200px;margin:auto}h2{font-family:Fraunces,s
 .toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,90px);background:#fff;color:#14240f;padding:14px 26px;border-radius:999px;font-weight:600;z-index:90;transition:.4s}
 .toast.show{transform:translate(-50%,0)}
 footer{padding:50px 40px;text-align:center;opacity:.75;font-size:13px;letter-spacing:2px}
-@media(max-width:980px){.hero{grid-template-columns:1fr;padding-top:100px;gap:10px}.copy{max-width:100%;text-align:center;margin:auto}.tags{justify-content:center}.panel{justify-self:center;width:min(92vw,420px)}.stage{width:100%}nav .links{display:none}.dots{bottom:16px}}
+@media(max-width:980px){.hero{grid-template-columns:1fr;padding:96px 18px 110px;gap:18px}.giant{font-size:26vw}.cupwrap{height:52vh}.dots{position:fixed;bottom:14px;background:rgba(0,0,0,.35);padding:8px 12px;border-radius:999px;backdrop-filter:blur(10px)}.dot{width:38px;height:38px;font-size:17px}section{padding:64px 20px}nav{padding:14px 18px}.copy{max-width:100%;text-align:center;margin:auto}.tags{justify-content:center}.panel{justify-self:center;width:min(92vw,420px)}.stage{width:100%}nav .links{display:none}.dots{bottom:16px}}
 </style></head><body>
 <nav><div class="logo">SWIRL<span>.</span></div><div class="links"><a href="#top">Home</a><a href="#menu">Our Drinks</a><a href="#story">Our Story</a></div><button class="order" onclick="toggleCart()">Order now · <span id="cartN">0</span></button></nav>
 
@@ -65,7 +65,7 @@ footer{padding:50px 40px;text-align:center;opacity:.75;font-size:13px;letter-spa
 <h1 id="title">Matcha <em>Ritual</em></h1><p id="desc"></p>
 <div class="tags" id="tags"></div><div class="price">FROM <b id="basePrice"></b></div></div>
 
-<div class="stage"><div class="cupwrap" id="cupwrap"><img class="cupimg" id="cupimg" src="images/matcha.webp" alt="Iced drink cup"><div class="float" id="f1" style="left:-46px;top:110px"></div><div class="float" id="f2" style="right:-40px;top:220px"></div><div class="float" id="f3" style="left:-34px;bottom:70px"></div></div></div>
+<div class="stage"><div class="cupwrap" id="cupwrap"><img class="cupimg" id="cupimg" src="cutouts/matcha.webp" alt="Iced drink cup"><div class="float" id="f1" style="left:-46px;top:110px"></div><div class="float" id="f2" style="right:-40px;top:220px"></div><div class="float" id="f3" style="left:-34px;bottom:70px"></div></div></div>
 
 <aside class="panel"><h3>MAKE IT YOURS</h3>
 <div class="group"><label>SIZE</label><div class="opts" data-g="size"><button class="opt" data-v="S" data-p="-0.5">S</button><button class="opt on" data-v="M" data-p="0">M</button><button class="opt" data-v="L" data-p="0.8">L</button></div></div>
@@ -90,12 +90,12 @@ footer{padding:50px 40px;text-align:center;opacity:.75;font-size:13px;letter-spa
 
 <script>
 const D=[
-{name:"Matcha Ritual",word:"MATCHA",kick:"ICED MATCHA LATTE",desc:"Ceremonial-grade matcha whisked to a silky froth, poured over cold milk and crowned with matcha cream.",tags:["CEREMONIAL MATCHA","SILKY MILK","HAND WHISKED"],price:6.25,bg:"#1d3a1a",bg2:"#2c5226",accent:"#b7e26b",liq:["#8fbf4d","#3f6d24"],img:"images/matcha.webp",img:"images/matcha.webp",emo:"🍵",floats:["🍃","🧊","🌿"]},
-{name:"Caramel Cloud",word:"CARAMEL",kick:"ICED CARAMEL LATTE",desc:"Double espresso over ice, cold milk and a slow ribbon of house caramel that melts as you sip.",tags:["DOUBLE SHOT","HOUSE CARAMEL","COLD FOAM"],price:5.95,bg:"#3a2412",bg2:"#5a3a1c",accent:"#ffb45e",liq:["#c98a4b","#6b3f1d"],img:"images/caramel.webp",emo:"☕",floats:["🫘","🧊","🍯"]},
-{name:"Berry Burst",word:"BERRY",kick:"STRAWBERRY MILK TEA",desc:"Crushed strawberries, jasmine tea and creamy milk shaken until the whole cup blushes pink.",tags:["FRESH BERRIES","JASMINE TEA","SHAKEN"],price:6.45,bg:"#43182b",bg2:"#63243f",accent:"#ff8fb3",liq:["#ff9ebb","#c94f78"],img:"images/berry.webp",emo:"🍓",floats:["🍓","🧊","🌸"]},
-{name:"Mango Sun",word:"MANGO",kick:"MANGO COCONUT COOLER",desc:"Alphonso mango blended with coconut milk and lime — sunshine, but make it a drink.",tags:["ALPHONSO MANGO","COCONUT","LIME ZEST"],price:6.15,bg:"#4a2f07",bg2:"#6e4a10",accent:"#ffd23e",liq:["#ffcf4d","#e08a12"],img:"images/mango.webp",emo:"🥭",floats:["🥭","🧊","🍋"]},
-{name:"Blue Lagoon",word:"LAGOON",kick:"BLUEBERRY LAVENDER FIZZ",desc:"Blueberry syrup, lavender and sparkling soda layered like a lagoon at dusk.",tags:["BLUEBERRY","LAVENDER","SPARKLING"],price:6.35,bg:"#14213f",bg2:"#1f3560",accent:"#7ec8ff",liq:["#6db9e8","#2c4f9e"],img:"images/blueberry.webp",emo:"🫐",floats:["🫐","🧊","🪻"]},
-{name:"Midnight Mocha",word:"MOCHA",kick:"DARK CHOCOLATE MOCHA",desc:"70% dark chocolate, espresso and cold milk under a cocoa-dusted cream cap.",tags:["70% DARK","ESPRESSO","COCOA CAP"],price:6.55,bg:"#1c1210",bg2:"#32201b",accent:"#e0a370",liq:["#7a4a2e","#2e1a10"],img:"images/mocha.webp",emo:"🍫",floats:["🍫","🧊","🫘"]}
+{name:"Matcha Ritual",word:"MATCHA",kick:"ICED MATCHA LATTE",desc:"Ceremonial-grade matcha whisked to a silky froth, poured over cold milk and crowned with matcha cream.",tags:["CEREMONIAL MATCHA","SILKY MILK","HAND WHISKED"],price:6.25,bg:"#1d3a1a",bg2:"#2c5226",accent:"#b7e26b",liq:["#8fbf4d","#3f6d24"],img:"cutouts/matcha.webp",img:"cutouts/matcha.webp",emo:"🍵",floats:["🍃","🧊","🌿"]},
+{name:"Caramel Cloud",word:"CARAMEL",kick:"ICED CARAMEL LATTE",desc:"Double espresso over ice, cold milk and a slow ribbon of house caramel that melts as you sip.",tags:["DOUBLE SHOT","HOUSE CARAMEL","COLD FOAM"],price:5.95,bg:"#3a2412",bg2:"#5a3a1c",accent:"#ffb45e",liq:["#c98a4b","#6b3f1d"],img:"cutouts/caramel.webp",emo:"☕",floats:["🫘","🧊","🍯"]},
+{name:"Berry Burst",word:"BERRY",kick:"STRAWBERRY MILK TEA",desc:"Crushed strawberries, jasmine tea and creamy milk shaken until the whole cup blushes pink.",tags:["FRESH BERRIES","JASMINE TEA","SHAKEN"],price:6.45,bg:"#43182b",bg2:"#63243f",accent:"#ff8fb3",liq:["#ff9ebb","#c94f78"],img:"cutouts/berry.webp",emo:"🍓",floats:["🍓","🧊","🌸"]},
+{name:"Mango Sun",word:"MANGO",kick:"MANGO COCONUT COOLER",desc:"Alphonso mango blended with coconut milk and lime — sunshine, but make it a drink.",tags:["ALPHONSO MANGO","COCONUT","LIME ZEST"],price:6.15,bg:"#4a2f07",bg2:"#6e4a10",accent:"#ffd23e",liq:["#ffcf4d","#e08a12"],img:"cutouts/mango.webp",emo:"🥭",floats:["🥭","🧊","🍋"]},
+{name:"Blue Lagoon",word:"LAGOON",kick:"BLUEBERRY LAVENDER FIZZ",desc:"Blueberry syrup, lavender and sparkling soda layered like a lagoon at dusk.",tags:["BLUEBERRY","LAVENDER","SPARKLING"],price:6.35,bg:"#14213f",bg2:"#1f3560",accent:"#7ec8ff",liq:["#6db9e8","#2c4f9e"],img:"cutouts/blueberry.webp",emo:"🫐",floats:["🫐","🧊","🪻"]},
+{name:"Midnight Mocha",word:"MOCHA",kick:"DARK CHOCOLATE MOCHA",desc:"70% dark chocolate, espresso and cold milk under a cocoa-dusted cream cap.",tags:["70% DARK","ESPRESSO","COCOA CAP"],price:6.55,bg:"#1c1210",bg2:"#32201b",accent:"#e0a370",liq:["#7a4a2e","#2e1a10"],img:"cutouts/mocha.webp",emo:"🍫",floats:["🍫","🧊","🫘"]}
 ];
 let cur=0,qty=1,cart=[];
 const sel={size:{v:"M",p:0},milk:{v:"Whole",p:0},sweet:{v:"50%",p:0},ice:{v:"Regular",p:0},addons:new Map()};
@@ -134,9 +134,9 @@ function renderCart(){$("cartN").textContent=cart.reduce((a,c)=>a+c.qty,0);
  $("cartTotal").textContent=money(cart.reduce((a,c)=>a+c.price,0))}
 function toggleCart(){$("drawer").classList.toggle("open")}
 function checkout(){if(!cart.length)return;$("toast").textContent="Order placed — see you at the counter";$("toast").classList.add("show");cart=[];renderCart();toggleCart();setTimeout(()=>$("toast").classList.remove("show"),2600)}
-let sx=null;addEventListener("touchstart",e=>sx=e.touches[0].clientX);addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70)go(cur+(dx<0?1:-1));sx=null});
+let sx=null;const stageEl=document.querySelector(".stage");stageEl.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});stageEl.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));sx=null},{passive:true});
 addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
 gsap.to("#cupwrap",{y:-14,duration:2.6,yoyo:true,repeat:-1,ease:"sine.inOut"});
 ["#f1","#f2","#f3"].forEach((s,i)=>gsap.to(s,{y:i%2?18:-18,rotation:i%2?-14:14,duration:2.2+i*.5,yoyo:true,repeat:-1,ease:"sine.inOut"}));
-apply(D[0]);
+D.forEach(d=>{const i=new Image();i.src=d.img});apply(D[0]);
 </script></body></html>
